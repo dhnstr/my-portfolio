@@ -24,25 +24,25 @@ const Work = () => {
             <div className='max-w-6xl mx-auto'>
                 <div className='mb-14'>
                     <div
-                        style={{ color: 'var(--t2)', borderColor: 'var(--bd)' }}
-                        className='inline-flex items-center gap-2 text-xs border px-4 py-2 rounded-full mb-6 uppercase tracking-widest'
+                        style={{ color: 'var(--t1)', backgroundColor: 'var(--bg2)' }}
+                        className='doodle-pill inline-flex items-center gap-2 text-xs font-mono px-4 py-1.5 rounded-full mb-5 uppercase tracking-widest'
                     >
                         Experience
                     </div>
                     <h2
                         style={{ color: 'var(--t1)' }}
-                        className='text-4xl sm:text-5xl lg:text-6xl font-bold mb-5 tracking-tight leading-tight'
+                        className='font-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-5 tracking-tight leading-tight'
                     >
                         Journey in the Field
                     </h2>
-                    <p style={{ color: 'var(--t5)' }} className='text-base max-w-xl leading-relaxed'>
+                    <p style={{ color: 'var(--t3)' }} className='text-base max-w-xl leading-relaxed'>
                         My work and academic experience that have shaped my skills over the years.
                     </p>
                 </div>
 
                 <div className='mt-10'>
                     {data.map((item, idx) => (
-                        <Workitem key={`${item.company}-${item.duration}`} isLast={idx === data.length - 1} {...item} />
+                        <Workitem key={`${item.company}-${item.role}-${item.duration}`} isLast={idx === data.length - 1} {...item} />
                     ))}
                 </div>
             </div>

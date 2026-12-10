@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai';
 import { BsMoon, BsSun } from 'react-icons/bs';
 import { Link } from 'react-scroll';
@@ -41,6 +42,17 @@ const ThemeToggle = ({ theme, toggleTheme }) => (
 
 const Navbar = ({ theme, toggleTheme }) => {
     const [nav, setNav] = useState(false);
+    const { scrollYProgress } = useScroll();
+    const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 24, restDelta: 0.001 });
+
+    useEffect(() => {
+        if (!nav) return undefined;
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setNav(false);
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [nav]);
 
     const navLinks = [
         { to: 'main',    label: 'Home' },
@@ -54,15 +66,15 @@ const Navbar = ({ theme, toggleTheme }) => {
 
     return (
         <nav
-            style={{ backgroundColor: 'var(--bg)' }}
-            className='fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-[var(--bd)] backdrop-blur-md'
+            style={{ backgroundColor: 'var(--nav-bg)', borderColor: 'var(--ink)' }}
+            className='fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b-2 backdrop-blur-md'
         >
-            <div className='max-w-6xl mx-auto px-6 py-5 flex items-center justify-between'>
-                <Link to='main' spy smooth duration={500} className='cursor-pointer inline-flex items-center gap-2'>
+            <div className='max-w-6xl mx-auto px-6 py-4 flex items-center justify-between'>
+                <Link to='main' spy smooth offset={-80} duration={500} className='cursor-pointer inline-flex items-center gap-2.5'>
                     <img
                         src={theme === 'dark' ? logoWhite : logoBlack}
                         alt='Logo'
-                        className='w-10 h-10 object-contain transition-opacity duration-300'
+                        className='w-9 h-9 object-contain transition-opacity duration-300'
                     />
                     <span style={{ color: 'var(--t1)' }} className='font-bold text-base tracking-tight'>
                         Dhanu<span style={{ color: 'var(--t6)' }}> Satrio <span style={{ color: 'var(--t1)' }}>Darjanto</span></span>
@@ -76,8 +88,9 @@ const Navbar = ({ theme, toggleTheme }) => {
                             to={link.to}
                             spy
                             smooth
+                            offset={-80}
                             duration={500}
-                            activeClass='!text-[var(--t1)]'
+                            activeClass='!text-[var(--t1)] font-medium'
                             style={{ color: 'var(--t4)' }}
                             className='text-sm transition-colors duration-200 cursor-pointer hover:text-[var(--t1)]'
                         >
@@ -90,7 +103,8 @@ const Navbar = ({ theme, toggleTheme }) => {
                     <a
                         href={resume}
                         download='CV_Dhanu.pdf'
-                        className='text-sm px-5 py-2 rounded-full font-medium border border-[var(--inv)] bg-[var(--inv)] text-[var(--inv-t)] transition-all duration-200 hover:bg-transparent hover:text-[var(--t3)] hover:border-[var(--bd)]'
+                        style={{ backgroundColor: 'var(--accent)', color: '#111111' }}
+                        className='doodle-btn text-sm px-5 py-2 rounded-full font-bold'
                     >
                         Download CV
                     </a>
@@ -99,9 +113,12 @@ const Navbar = ({ theme, toggleTheme }) => {
                 <div className='flex items-center gap-4 md:hidden'>
                     <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
                     <button
+                        type='button'
                         onClick={() => setNav(!nav)}
+                        aria-label='Toggle navigation menu'
+                        aria-expanded={nav}
                         style={{ color: 'var(--t3)' }}
-                        className='hover:text-[var(--t1)] transition-colors'
+                        className='hover:text-[var(--t1)] transition-colors p-1'
                     >
                         {nav ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
                     </button>
@@ -119,6 +136,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                             to={link.to}
                             spy
                             smooth
+                            offset={-80}
                             duration={500}
                             onClick={() => setNav(false)}
                             style={{ color: 'var(--t4)', borderColor: 'var(--bd-dim)' }}
@@ -130,12 +148,17 @@ const Navbar = ({ theme, toggleTheme }) => {
                     <a
                         href={resume}
                         download='CV_Dhanu.pdf'
-                        className='text-sm px-5 py-3 rounded-full font-medium text-center mt-4 border border-[var(--inv)] bg-[var(--inv)] text-[var(--inv-t)] transition-all duration-200 hover:bg-transparent hover:text-[var(--t3)] hover:border-[var(--bd)]'
+                        style={{ backgroundColor: 'var(--accent)', color: '#111111' }}
+                        className='doodle-btn text-sm px-5 py-3 rounded-full font-bold text-center mt-4'
                     >
                         Download CV
                     </a>
                 </div>
             )}
+            <motion.div
+                style={{ scaleX, backgroundColor: 'var(--accent)' }}
+                className='h-[3px] origin-left w-full'
+            />
         </nav>
     );
 };

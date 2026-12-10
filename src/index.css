@@ -2,46 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Dark theme (default) ── */
+/* ── Dark Chalkboard theme (default) ── */
 :root {
-  --bg:      #171717;
-  --bg2:     #0f0f0f;
-  --card:    #111111;
-  --bd-dim:  rgba(255, 255, 255, 0.18);
-  --bd:      rgba(255, 255, 255, 0.45);
-  --bd2:     rgba(255, 255, 255, 0.75);
-  --t1:      #ffffff;
-  --t2:      #aaaaaa;
-  --t3:      #888888;
-  --t4:      #666666;
-  --t5:      #555555;
-  --t6:      #444444;
-  --t7:      #888888;
-  --t8:      #222222;
-  --inv:     #ffffff;
-  --inv-t:   #171717;
-  --inv-h:   #e0e0e0;
+  --bg:       #121316;
+  --bg2:      #1a1c22;
+  --card:     #21242c;
+  --nav-bg:   rgba(18, 19, 22, 0.88);
+  --ink:      #f4f1ea;
+  --dot:      rgba(244, 241, 234, 0.08);
+  --bd-dim:   rgba(244, 241, 234, 0.14);
+  --bd:       rgba(244, 241, 234, 0.24);
+  --bd2:      rgba(244, 241, 234, 0.45);
+  --t1:       #f4f1ea;
+  --t2:       #d6d2c9;
+  --t3:       #b8b4ab;
+  --t4:       #9b978e;
+  --t5:       #9b978e;
+  --t6:       #827e76;
+  --t7:       #bfdbfe;
+  --t8:       #262932;
+  --inv:      #f4f1ea;
+  --inv-t:    #121316;
+  --inv-h:    #e2ddd2;
+  --accent:   #93c5fd;
+  --accent-2: #bae6fd;
+  --accent-3: #a5f3fc;
 }
 
-/* ── Light monochrome theme ── */
+/* ── Light Sketchbook Paper theme ── */
 [data-theme="light"] {
-  --bg:      #f5f5f5;
-  --bg2:     #ebebeb;
-  --card:    #e2e2e2;
-  --bd-dim:  #e8e8e8;
-  --bd:      #d0d0d0;
-  --bd2:     #b8b8b8;
-  --t1:      #171717;
-  --t2:      #1a1a1a;
-  --t3:      #2a2a2a;
-  --t4:      #3a3a3a;
-  --t5:      #555555;
-  --t6:      #666666;
-  --t7:      #777777;
-  --t8:      #aaaaaa;
-  --inv:     #171717;
-  --inv-t:   #ffffff;
-  --inv-h:   #333333;
+  --bg:       #fbf8f1;
+  --bg2:      #ffffff;
+  --card:     #f3ede0;
+  --nav-bg:   rgba(251, 248, 241, 0.9);
+  --ink:      #18181b;
+  --dot:      rgba(24, 24, 27, 0.09);
+  --bd-dim:   rgba(24, 24, 27, 0.12);
+  --bd:       rgba(24, 24, 27, 0.22);
+  --bd2:      rgba(24, 24, 27, 0.42);
+  --t1:       #18181b;
+  --t2:       #27272a;
+  --t3:       #3f3f46;
+  --t4:       #52525b;
+  --t5:       #52525b;
+  --t6:       #71717a;
+  --t7:       #3b82f6;
+  --t8:       #e4decb;
+  --inv:      #18181b;
+  --inv-t:    #fbf8f1;
+  --inv-h:    #27272a;
+  --accent:   #93c5fd;
+  --accent-2: #bae6fd;
+  --accent-3: #7dd3fc;
 }
 
 html {
@@ -50,20 +62,89 @@ html {
 
 body {
   background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
   color: var(--t1);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ── Tactile Doodle Utilities ── */
+.doodle-card {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.2s cubic-bezier(.22, 1, .36, 1), box-shadow 0.2s cubic-bezier(.22, 1, .36, 1);
+}
+
+.doodle-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.doodle-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s cubic-bezier(.22, 1, .36, 1), box-shadow 0.15s cubic-bezier(.22, 1, .36, 1), opacity 0.15s ease;
+}
+
+.doodle-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.doodle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.doodle-pill {
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--bd2);
-  border-radius: 2px;
+  background: var(--ink);
+  border-radius: 3px;
+}
+
+@keyframes doodleWiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+.doodle-wiggle {
+  animation: doodleWiggle 3.5s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -84,9 +165,9 @@ body {
 
 .social-glow:hover {
   color: var(--social-hover-color, var(--t1));
-  border-color: var(--social-hover-color, var(--bd2));
-  box-shadow: 0 0 0 1px var(--social-hover-color, var(--bd2)), 0 0 16px var(--social-hover-color, var(--bd2));
-  transform: translateY(-1px);
+  border-color: var(--social-hover-color, var(--ink));
+  box-shadow: 3px 3px 0 var(--social-hover-color, var(--ink));
+  transform: translate(-1px, -1px);
 }
 
 /* Modal overlay + card animation */

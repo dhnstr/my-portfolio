@@ -1,22 +1,49 @@
 [
     {
         "category": "Languages",
-        "skills": ["PHP", "JavaScript", "TypeScript", "Python","C++", "GO (Golang)"]
+        "skills": [
+            "PHP",
+            "JavaScript",
+            "TypeScript",
+            "Python",
+            "C++",
+            "GO (Golang)"
+        ]
     },
     {
         "category": "Markup & Styling",
-        "skills": ["HTML", "CSS"]
+        "skills": [
+            "HTML",
+            "CSS"
+        ]
     },
     {
         "category": "Frameworks & Libraries",
-        "skills": ["React", "Next.js", "Tailwind CSS", "Laravel", "CodeIgniter"]
+        "skills": [
+            "Astro",
+            "React",
+            "Next.js",
+            "Tailwind CSS",
+            "Laravel",
+            "CodeIgniter"
+        ]
     },
     {
         "category": "Databases",
-        "skills": ["MySQL", "PostgreSQL", "SQL Server"]
+        "skills": [
+            "MySQL",
+            "PostgreSQL",
+            "SQL Server"
+        ]
     },
     {
         "category": "Tools",
-        "skills": ["Git", "GitHub", "VS Code", "Terminal"]
+        "skills": [
+            "Git",
+            "GitHub",
+            "VS Code",
+            "Terminal",
+            "REST API & Webhooks"
+        ]
     }
 ]

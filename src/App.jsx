@@ -10,15 +10,28 @@ import Education from './components/Education';
 import Work from './components/Work';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import DoodleForceCanvas from './components/DoodleForceCanvas';
+import IntroSplash from './components/IntroSplash';
 
 function App() {
-    const [theme, setTheme] = useState('dark');
+    const [theme, setTheme] = useState(() => {
+        try {
+            return localStorage.getItem('theme') || 'dark';
+        } catch {
+            return 'dark';
+        }
+    });
 
     const toggleTheme = () =>
         setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
+        try {
+            localStorage.setItem('theme', theme);
+        } catch {
+            // ignore storage errors
+        }
         const href = theme === 'dark' ? logoWhite : logoBlack;
         let link = document.querySelector("link[rel='icon']");
         if (!link) {
@@ -31,16 +44,20 @@ function App() {
     }, [theme]);
 
     return (
-        <div className='bg-[var(--bg)] min-h-screen'>
-            <Navbar theme={theme} toggleTheme={toggleTheme} />
-            <Main />
-            <Project />
-            <About />
-            <Skill />
-            <Education />
-            <Work />
-            <Contact />
-            <Footer theme={theme} />
+        <div className='relative bg-[var(--bg)] min-h-screen overflow-x-clip'>
+            <IntroSplash theme={theme} />
+            <DoodleForceCanvas theme={theme} />
+            <div className='relative z-10'>
+                <Navbar theme={theme} toggleTheme={toggleTheme} />
+                <Main />
+                <Project />
+                <About />
+                <Skill />
+                <Education />
+                <Work />
+                <Contact />
+                <Footer theme={theme} />
+            </div>
         </div>
     );
 }

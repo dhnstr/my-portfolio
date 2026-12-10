@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 
 const Educationitem = ({ school, degree, fieldOfStudy, year, highlights, isLast }) => {
     const items = highlights?.length
@@ -6,52 +7,66 @@ const Educationitem = ({ school, degree, fieldOfStudy, year, highlights, isLast 
         : [`${degree} — ${fieldOfStudy}`];
 
     return (
-        <div className='relative pl-20 pb-10 sm:pb-12'>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+            className='relative pl-16 sm:pl-20 pb-10 sm:pb-12'
+        >
             {!isLast && (
                 <div
-                    style={{ backgroundColor: 'var(--bd)' }}
-                    className='absolute left-[24px] top-12 bottom-0 w-px'
+                    style={{ borderColor: 'var(--ink)' }}
+                    className='absolute left-[23px] top-12 bottom-0 border-l-2 border-dashed opacity-45'
                 />
             )}
 
             <div className='absolute left-0 top-0 w-12 h-12 flex items-center justify-center pointer-events-none'>
                 <span
-                    className='w-3.5 h-3.5 rounded-full ring-4 ring-[var(--bg)] shrink-0'
-                    style={{ backgroundColor: '#ff8a00' }}
+                    className='w-4 h-4 rounded-full border-2 border-[var(--ink)] shrink-0'
+                    style={{ backgroundColor: 'var(--accent)' }}
                     aria-hidden
                 />
             </div>
 
-            <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4'>
-                <div>
-                    <h3 style={{ color: 'var(--t1)' }} className='font-semibold text-2xl leading-tight'>
-                        {school}
-                    </h3>
-                    <p style={{ color: 'var(--t2)' }} className='text-2xl mt-1'>
-                        {degree} · {fieldOfStudy}
-                    </p>
-                </div>
-                <div className='shrink-0 sm:text-right'>
-                    <p style={{ color: 'var(--t2)' }} className='text-2xl font-medium'>
-                        {year}
-                    </p>
-                </div>
-            </div>
-
-            <ul className='mt-5 space-y-3'>
-                {items.map((item) => (
-                    <li key={item} className='flex items-start gap-3'>
-                        <span
-                            className='mt-[10px] w-2 h-2 rounded-full shrink-0'
-                            style={{ backgroundColor: '#ff8a00' }}
-                        />
-                        <p style={{ color: 'var(--t1)' }} className='text-base leading-relaxed'>
-                            {item}
+            <div
+                style={{ backgroundColor: 'var(--bg2)' }}
+                className='doodle-card rounded-2xl p-6'
+            >
+                <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4'>
+                    <div>
+                        <h3 style={{ color: 'var(--t1)' }} className='font-display font-bold text-xl sm:text-2xl leading-tight'>
+                            {school}
+                        </h3>
+                        <p style={{ color: 'var(--t2)' }} className='text-base sm:text-lg font-medium mt-1'>
+                            {degree} · {fieldOfStudy}
                         </p>
-                    </li>
-                ))}
-            </ul>
-        </div>
+                    </div>
+                    <div className='shrink-0 sm:text-right'>
+                        <span
+                            style={{ color: 'var(--t1)', backgroundColor: 'var(--card)' }}
+                            className='doodle-pill inline-block text-xs sm:text-sm font-mono px-3 py-1 rounded-full'
+                        >
+                            {year}
+                        </span>
+                    </div>
+                </div>
+
+                <ul className='mt-5 space-y-2.5'>
+                    {items.map((item) => (
+                        <li key={item} className='flex items-start gap-3'>
+                            <span
+                                className='mt-[9px] w-1.5 h-1.5 rounded-full shrink-0'
+                                style={{ backgroundColor: 'var(--accent)' }}
+                            />
+                            <p style={{ color: 'var(--t3)' }} className='text-sm sm:text-base leading-relaxed'>
+                                {item}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </motion.div>
     );
 };
 

@@ -1,12 +1,34 @@
 [
     {
+        "imageKey": "web11",
+        "title": "L'Aura Bistro and Garden",
+        "tech": "Astro, Tailwind CSS, TypeScript, JavaScript",
+        "type": "Personal Project",
+        "year": "2026",
+        "duration": "1 Week",
+        "category": "Astro",
+        "liveUrl": "https://restaurant-astro-nine.vercel.app",
+        "description": "A modern restaurant landing page and digital menu showcase built with Astro for fast static delivery and crisp editorial presentation.",
+        "highlights": [
+            "Static-first Astro architecture with responsive Tailwind CSS layout",
+            "Interactive menu filtering and reservation call-to-action sections",
+            "Deployed on Vercel with optimized image assets and fast page loads"
+        ]
+    },
+    {
         "imageKey": "web3",
         "title": "Portfolio Website",
         "tech": "Next.js, Tailwind CSS",
         "type": "Personal Project",
         "year": "2024",
         "duration": "1 Week",
-        "category": "Next.js"
+        "category": "Next.js",
+        "description": "Personal developer portfolio built to showcase web engineering projects, technical stack, and professional experience.",
+        "highlights": [
+            "Monochrome dark and light theme system with smooth section navigation",
+            "Responsive project showcase with category filtering",
+            "Integrated contact form and downloadable resume"
+        ]
     },
     {
         "imageKey": "web1",
@@ -15,7 +37,13 @@
         "type": "Academic Project",
         "year": "2023",
         "duration": "2 Months",
-        "category": "Laravel"
+        "category": "Laravel",
+        "description": "An academic web platform built with Laravel to document and promote Indonesian cultural heritage, articles, and community events.",
+        "highlights": [
+            "MVC architecture with Laravel routing, Blade templates, and Eloquent ORM",
+            "Content management workflows for cultural articles and event listings",
+            "Responsive frontend built with custom HTML and CSS"
+        ]
     },
     {
         "imageKey": "web4",
@@ -24,7 +52,13 @@
         "type": "Academic Project",
         "year": "2023",
         "duration": "1 Month",
-        "category": "Python"
+        "category": "Python",
+        "description": "An evolutionary optimization implementation in Python exploring selection, crossover, and mutation operators to solve combinatorial problems.",
+        "highlights": [
+            "Implemented chromosome encoding, fitness evaluation, and tournament selection",
+            "Configurable mutation and crossover rates for convergence experiments",
+            "Visualized fitness progression across generations"
+        ]
     },
     {
         "imageKey": "web5",
@@ -33,7 +67,13 @@
         "type": "Job Project",
         "year": "2023",
         "duration": "On Going",
-        "category": "CodeIgniter"
+        "category": "CodeIgniter",
+        "description": "Internal sales prospect tracking and pipeline management system supporting commercial teams at PT. Fajar Mas Murni.",
+        "highlights": [
+            "Built lead tracking, status progression, and sales pipeline reporting modules",
+            "Integrated SQL Server and PostgreSQL queries for cross-system data",
+            "Streamlined data entry forms and validation for daily sales workflows"
+        ]
     },
     {
         "imageKey": "web6",
@@ -42,7 +82,13 @@
         "type": "Job Project",
         "year": "2025",
         "duration": "On Going",
-        "category": "CodeIgniter"
+        "category": "CodeIgniter",
+        "description": "Internal web application for planning, scheduling, and tracking corporate events, budgets, and participant logistics.",
+        "highlights": [
+            "Centralized event scheduling, approval workflows, and attendance tracking",
+            "SQL Server-backed reporting for post-event evaluation and budget tracking",
+            "Refined UI workflows to reduce manual coordination across departments"
+        ]
     },
     {
         "imageKey": "web7",
@@ -51,7 +97,13 @@
         "type": "Job Project",
         "year": "2026",
         "duration": "On Going",
-        "category": "CodeIgniter"
+        "category": "CodeIgniter",
+        "description": "Centralized digital media asset repository enabling internal teams to organize, search, and retrieve company visual resources.",
+        "highlights": [
+            "Structured asset categorization, metadata tagging, and keyword search",
+            "Role-based access and upload management backed by SQL Server",
+            "Clean preview and download experience for marketing and operational teams"
+        ]
     },
     {
         "imageKey": "web8",
@@ -60,7 +112,13 @@
         "type": "Job Project",
         "year": "2023",
         "duration": "On Going",
-        "category": "CodeIgniter"
+        "category": "CodeIgniter",
+        "description": "Executive marketing analytics dashboard transforming large operational datasets into interactive KPIs, budgeting, and gross margin simulations.",
+        "highlights": [
+            "Interactive data visualizations for sales performance and financial tracking",
+            "Gross margin simulation and budgeting modules for strategic planning",
+            "Optimized SQL Server and PostgreSQL queries for fast dashboard rendering"
+        ]
     },
     {
         "imageKey": "web9",
@@ -69,7 +127,13 @@
         "type": "Job Project",
         "year": "2025",
         "duration": "On Going",
-        "category": "Next.js"
+        "category": "Next.js",
+        "description": "Modern web service portal built with Next.js and Node.js to streamline operational service requests and SQL Server data integration.",
+        "highlights": [
+            "Full-stack Next.js and Node.js architecture with Tailwind CSS UI",
+            "Direct integration with enterprise SQL Server databases",
+            "Responsive, maintainable component structure for ongoing feature delivery"
+        ]
     },
     {
         "imageKey": "web10",
@@ -78,6 +142,72 @@
         "type": "Job Project",
         "year": "2026",
         "duration": "On Going",
-        "category": "CodeIgniter"
+        "category": "CodeIgniter",
+        "description": "Internal IT helpdesk ticketing system for logging, prioritizing, and resolving employee technical support requests.",
+        "highlights": [
+            "End-to-end ticket lifecycle from submission and assignment to resolution",
+            "Priority status tracking and SLA monitoring backed by SQL Server",
+            "Clear dashboard views for IT staff to manage active support queues"
+        ]
+    },
+    {
+        "imageKey": "webEps",
+        "title": "MAN EPS",
+        "tech": "CodeIgniter, PHP, SQL Server, HTML, CSS, JavaScript",
+        "type": "Job Project",
+        "year": "2026",
+        "duration": "On Going",
+        "category": "CodeIgniter",
+        "description": "Enterprise internal web system built with CodeIgniter and SQL Server, featuring standardized Git workflows and clean environment configuration.",
+        "highlights": [
+            "Modular CodeIgniter MVC structure backed by SQL Server",
+            "Standardized repository hygiene, environment configs, and deployment setup",
+            "Responsive internal dashboard and form workflows for daily operations"
+        ]
+    },
+    {
+        "imageKey": null,
+        "title": "FMM Leads Management",
+        "tech": "CodeIgniter, PHP, SQL Server, HTML, CSS, JavaScript",
+        "type": "Job Project",
+        "year": "2026",
+        "duration": "On Going",
+        "category": "CodeIgniter",
+        "description": "Internal leads and sales opportunity tracking platform featuring opportunity overview dashboards, pending pipeline monitoring, and status workflows.",
+        "highlights": [
+            "Opportunity Overview dashboard tracking active, pending, and closed leads",
+            "SQL Server queries optimized for real-time pipeline filtering and reporting",
+            "End-to-end status workflow from initial lead capture to conversion"
+        ]
+    },
+    {
+        "imageKey": "webWaCrm",
+        "title": "FMM WhatsApp CRM",
+        "tech": "Next.js, TypeScript, Tailwind CSS, Node.js, WhatsApp Cloud API",
+        "type": "Job Project",
+        "year": "2026",
+        "duration": "On Going",
+        "category": "Next.js",
+        "description": "Internal WhatsApp CRM and customer engagement workspace integrating WhatsApp Cloud API (Blast & Flows), CSAT/NPS surveys, and AI-assisted sentiment tracking.",
+        "highlights": [
+            "Automated outbound WhatsApp Blast campaigns, interactive Flows, and CSAT/NPS surveys",
+            "Real-time analytics dashboard with AI-powered sentiment summaries and service tracking",
+            "Full-stack Next.js (TypeScript) frontend paired with a Node.js webhook & API backend"
+        ]
+    },
+    {
+        "imageKey": "webKatalog",
+        "title": "FMM Digital Product Catalog",
+        "tech": "Next.js, TypeScript, Tailwind CSS, Go (Golang)",
+        "type": "Job Project",
+        "year": "2026",
+        "duration": "On Going",
+        "category": "Next.js",
+        "description": "B2B digital product catalog for industrial machinery, compressors, and laboratory instruments featuring bilingual switching, principal browsing, and quotation requests.",
+        "highlights": [
+            "Fast Next.js & TypeScript storefront with Indonesian/English language toggle and live search",
+            "Interactive quotation cart (Minta Penawaran) and multi-principal product categorization",
+            "High-performance Go (Golang) backend API serving product specs and media assets"
+        ]
     }
 ]

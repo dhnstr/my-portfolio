@@ -7,7 +7,7 @@ const Footer = ({ theme }) => {
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return (
-        <footer style={{ borderColor: 'var(--bd-dim)' }} className='border-t'>
+        <footer style={{ borderColor: 'var(--ink)', backgroundColor: 'var(--bg2)' }} className='border-t-2'>
             <div className='max-w-6xl mx-auto px-6 py-8 flex items-center justify-between'>
                 <div>
                     <img
@@ -15,21 +15,18 @@ const Footer = ({ theme }) => {
                         alt='Logo'
                         className='w-10 h-10 object-contain transition-opacity duration-300'
                     />
-                    {/* <p style={{ color: 'var(--t1)' }} className='text-sm font-bold tracking-tight'>
-                        Dhanu<span style={{ color: 'var(--t6)' }}> Satrio<span style={{ color: 'var(--t1)' }}> Darjanto</span></span>
-                    </p> */}
-                    <p style={{ color: 'var(--t2)' }} className='text-xs mt-1'>
-                        Made with too much coffee ☕ • 2024
+                    <p style={{ color: 'var(--t3)' }} className='text-xs mt-1.5 font-mono'>
+                        Made with too much coffee ☕ • {new Date().getFullYear()}
                     </p>
                 </div>
 
                 <button
                     onClick={scrollToTop}
-                    style={{ borderColor: 'var(--t2)', color: 'var(--t1)' }}
-                    className='border hover:border-[var(--t1)] hover:text-[var(--t1)] p-2.5 rounded-full transition-all duration-200'
+                    style={{ backgroundColor: 'var(--accent)', color: '#111111' }}
+                    className='doodle-btn p-2.5 rounded-full'
                     aria-label='Scroll to top'
                 >
-                    <FiArrowUp size={15} />
+                    <FiArrowUp size={16} />
                 </button>
             </div>
         </footer>
