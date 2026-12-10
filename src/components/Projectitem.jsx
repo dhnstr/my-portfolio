@@ -284,13 +284,13 @@ const Projectitem = ({
                 style={{ backgroundColor: 'var(--bg2)' }}
                 className='doodle-card group relative overflow-hidden rounded-2xl flex flex-col'
             >
-                <div className='relative overflow-hidden h-52'>
+                <div style={{ backgroundColor: 'var(--card)' }} className='relative overflow-hidden h-52'>
                     {img ? (
                         <>
                             <img
                                 src={img}
                                 alt={title}
-                                loading='lazy'
+                                decoding='async'
                                 className='w-full h-full object-cover group-hover:scale-105 transition-all duration-500 grayscale group-hover:grayscale-0'
                             />
                             <div className='absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors duration-500' />
